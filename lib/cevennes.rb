@@ -23,17 +23,17 @@ module Cevennes
         h0
           .collect { |k, v|
             v1 = h1[k]
-            if v1 == nil                 then [ '-', *v,   -1, nil ]
-            elsif rowEquals(v1, v, opts) then [ '=', *v, v[0], nil ]
-            else                              [ '!', *v,  *v1 ]
+            if v1 == nil                 then [ '-', *v,   -1, nil, k ]
+            elsif rowEquals(v1, v, opts) then [ '=', *v, v[0], nil, k ]
+            else                              [ '!', *v,  *v1, k ]
             end }
 
       (h1.keys - h0.keys)
-        .collect { |k| h1[k] }
+        .collect { |k| [ k, h1[k] ] }
         .reverse
-        .each { |lnum, line|
+        .each { |k, (lnum, line)|
           i = d.index { |a, _, _, l1, _| l1 > lnum } || d.length
-          d.insert(i, [ '+', -1, nil, lnum, line ]) }
+          d.insert(i, [ '+', -1, nil, lnum, line, k ]) }
 
       s = d.inject({}) { |h, (a, _, _)| h[a] = (h[a] || 0) + 1; h }
       s['l0'] = h0.length

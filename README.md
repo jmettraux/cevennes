@@ -86,11 +86,11 @@ d = Cevennes.diff('id', cvs0, cvs1, drop_equals: true)
       { '=' => 1, '!' => 1, '-' => 1, '+' => 1,
         'l0' => 3, 'l1' => 3 } ],
     [ '!',  3, [ '1', 'Jean-Baptiste', '43' ],
-            3, [ '1', 'Jean-Baptiste', '44' ] ],
+            3, [ '1', 'Jean-Baptiste', '44' ], '1' ],
     [ '-',  4, [ '3', 'Luke', '21'],
-           -1, nil ],
+           -1, nil, '3' ],
     [ '+', -1, nil,
-            4, [ '4', 'Matthew', '20' ] ]
+            4, [ '4', 'Matthew', '20' ], '4' ]
   ]
     #
     # the "=" entries are not included

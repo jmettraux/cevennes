@@ -4,6 +4,8 @@
 
 ## cevennes 1.6.0  not yet released
 
+* Add `id` value at end of each diff array
+
 
 ## cevennes 1.5.0  released 2026-11-13
 

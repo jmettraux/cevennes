@@ -83,11 +83,11 @@ id,name,age
                     1, [ 'id', 'name', 'age' ] ],
           [ 'stats',
             { '=' => 1, '!' => 1, '-' => 1, '+' => 1, 'l0' => 3, 'l1' => 3 } ],
-          [ '=', 2, [ '0', 'John', '33'], 2, nil ],
+          [ '=', 2, [ '0', 'John', '33'], 2, nil, '0' ],
           [ '!', 3, [ '1', 'Jean-Baptiste', '43' ],
-                 3, [ '1', 'Jean-Baptiste', '44' ] ],
-          [ '-', 4, [ '3', 'Luke', '21'], -1, nil ],
-          [ '+', -1, nil, 4, [ '4', 'Matthew', '20' ] ] ])
+                 3, [ '1', 'Jean-Baptiste', '44' ], '1' ],
+          [ '-', 4, [ '3', 'Luke', '21'], -1, nil, '3' ],
+          [ '+', -1, nil, 4, [ '4', 'Matthew', '20' ], '4' ] ])
     end
 
     test 'works (key alterations)' do
@@ -115,16 +115,16 @@ id,name,age,city
             { '!' => 2, '-' => 1, '+' => 1, 'l0' => 3, 'l1' => 3 } ],
           [ '!',
             2, ['0', 'John', '33' ],
-            2, ['0', 'John', '33', 'Alexandria' ] ],
+            2, ['0', 'John', '33', 'Alexandria' ], '0' ],
           [ '!',
             3, [ '1', 'Jean-Baptiste', '43' ],
-            3, [ '1', 'Jean-Baptiste', '44', 'Galileia' ] ],
+            3, [ '1', 'Jean-Baptiste', '44', 'Galileia' ], '1' ],
           [ '-',
             4, [ '3', 'Luke', '21' ],
-            -1, nil ],
+            -1, nil, '3' ],
           [ '+',
             -1, nil,
-            4, [ '4', 'Matthew', '20', 'Beth' ] ] ])
+            4, [ '4', 'Matthew', '20', 'Beth' ], '4' ] ])
     end
 
     test 'returns nil if there is no id in the old CSV' do
@@ -229,11 +229,11 @@ Id,Name,Age
                     1, [ 'id', 'name', 'age' ] ],
           [ 'stats',
             { '=' => 1, '!' => 1, '-' => 1, '+' => 1, 'l0' => 3, 'l1' => 3 } ],
-          [ '=', 2, [ '0', 'John', '33'], 2, nil ],
+          [ '=', 2, [ '0', 'John', '33'], 2, nil, '0' ],
           [ '!', 3, [ '1', 'Jean-Baptiste', '43' ],
-                 3, [ '1', 'Jean-Baptiste', '44' ] ],
-          [ '-', 4, [ '3', 'Luke', '21'], -1, nil ],
-          [ '+', -1, nil, 4, [ '4', 'Matthew', '20' ] ] ])
+                 3, [ '1', 'Jean-Baptiste', '44' ], '1' ],
+          [ '-', 4, [ '3', 'Luke', '21'], -1, nil, '3' ],
+          [ '+', -1, nil, 4, [ '4', 'Matthew', '20' ], '4' ] ])
     end
 
     test 'works ignore_key_case: true, take 2' do
@@ -259,11 +259,11 @@ Id,Name,Age
                     1, [ 'id', 'name', 'age' ] ],
           [ 'stats',
             { '=' => 1, '!' => 1, '-' => 1, '+' => 1, 'l0' => 3, 'l1' => 3 } ],
-          [ '=', 2, [ '0', 'John', '33'], 2, nil ],
+          [ '=', 2, [ '0', 'John', '33'], 2, nil, '0' ],
           [ '!', 3, [ '1', 'Jean-Baptiste', '43' ],
-                 3, [ '1', 'Jean-Baptiste', '44' ] ],
-          [ '-', 4, [ '3', 'Luke', '21'], -1, nil ],
-          [ '+', -1, nil, 4, [ '4', 'Matthew', '20' ] ] ])
+                 3, [ '1', 'Jean-Baptiste', '44' ], '1' ],
+          [ '-', 4, [ '3', 'Luke', '21'], -1, nil, '3' ],
+          [ '+', -1, nil, 4, [ '4', 'Matthew', '20' ], '4' ] ])
     end
 
     test 'works drop_equals: true' do
@@ -288,15 +288,15 @@ id,name,age
       assert(
         d,
         [
-          ["keys", 1, ["id", "name", "age"], 1, ["id", "name", "age"]],
-          ["stats", {"="=>2, "!"=>1, "-"=>1, "+"=>1, "l0"=>4, "l1"=>4}],
-          ["!",
-            3, ["1", "Jean-Baptiste", "43"],
-            3, ["1", "Jean-Baptiste", "44"]],
-          ["-",
-            5, ["3", "Luke", "21"], -1, nil],
-          ["+",
-            -1, nil, 5, ["4", "Matthew", "20"]] ])
+          ['keys', 1, ['id', 'name', 'age'], 1, ['id', 'name', 'age']],
+          ['stats', {'='=>2, '!'=>1, '-'=>1, '+'=>1, 'l0'=>4, 'l1'=>4}],
+          ['!',
+            3, ['1', 'Jean-Baptiste', '43'],
+            3, ['1', 'Jean-Baptiste', '44'], '1'],
+          ['-',
+            5, ['3', 'Luke', '21'], -1, nil, '3'],
+          ['+',
+            -1, nil, 5, ['4', 'Matthew', '20'], '4'] ])
     end
 
     test 'works with various encodings' do
@@ -321,7 +321,7 @@ id,name,age
 
       d = Cevennes.diff('Id', csv0, csv1, ignore_key_case: true)
 
-      assert d.last, [ '=', 5, [ '3', 'René', '21' ], 5, nil ]
+      assert d.last, [ '=', 5, [ '3', 'René', '21' ], 5, nil, '3' ]
     end
 
     test 'works with always parsed CSVs' do
@@ -343,7 +343,7 @@ id,name,age
 
       d = Cevennes.diff('id', csv0, csv1)
 
-      assert d.last, [ '=', 5, [ '3', 'René', '21' ], 5, nil ]
+      assert d.last, [ '=', 5, [ '3', 'René', '21' ], 5, nil, '3' ]
     end
 
     test 'works when a column is added' do
@@ -367,16 +367,20 @@ id,name,age,nick
 
       assert(
         d,
-        [["keys", 1, ["id", "name", "age"], 1, ["id", "name", "age", "nick"]],
-         ["stats", {"!"=>3, "+"=>1, "l0"=>3, "l1"=>4}],
-         ["!", 2, ["0", "John", "33"], 2, ["0", "John", "33", "Jack"]],
-         ["!",
-          3,
-          ["1", "Jean-Baptiste", "43"],
-          3,
-          ["1", "Jean-Baptiste", "44", "Bat"]],
-         ["+", -1, nil, 4, ["2", "Matthew", "20", "Matt"]],
-         ["!", 5, ["3", "René", "21"], 5, ["3", "René", "21", "Ren"]]])
+        [['keys', 1, ['id', 'name', 'age'], 1, ['id', 'name', 'age', 'nick']],
+         ['stats', {'!'=>3, '+'=>1, 'l0'=>3, 'l1'=>4}],
+         [ '!',
+           2, ['0', 'John', '33'],
+           2, ['0', 'John', '33', 'Jack'], '0'],
+         [ '!',
+           3, ['1', 'Jean-Baptiste', '43'],
+           3, ['1', 'Jean-Baptiste', '44', 'Bat'], '1'],
+         [ '+',
+           -1, nil,
+           4, ['2', 'Matthew', '20', 'Matt'], '2'],
+         [ '!',
+           5, ['3', 'René', '21'],
+           5, ['3', 'René', '21', 'Ren'], '3']])
     end
 
     test 'works when a column is removed' do
@@ -402,14 +406,15 @@ id,name,age
         d,
         [["keys", 1, ["id", "name", "age", "nick"], 1, ["id", "name", "age"]],
          ["stats", {"!"=>3, "-"=>1, "l0"=>4, "l1"=>3}],
-         ["!", 2, ["0", "John", "33", "Jack"], 2, ["0", "John", "33"]],
+         ["!", 2, ["0", "John", "33", "Jack"], 2, ["0", "John", "33"], '0'],
          ["!",
           3,
           ["1", "Jean-Baptiste", "44", "Bat"],
           3,
-          ["1", "Jean-Baptiste", "43"]],
-         ["-", 4, ["2", "Matthew", "20", "Matt"], -1, nil],
-         ["!", 5, ["3", "René", "21", "Ren"], 5, ["3", "René", "21"]]])
+          ["1", "Jean-Baptiste", "43"],
+          '1'],
+         ["-", 4, ["2", "Matthew", "20", "Matt"], -1, nil, '2'],
+         ["!", 5, ["3", "René", "21", "Ren"], 5, ["3", "René", "21"], '3']])
     end
 
     group "float: 'narrow'" do
