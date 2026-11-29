@@ -2,7 +2,7 @@
 # CHANGELOG.md
 
 
-## cevennes 1.6.0  not yet released
+## cevennes 1.6.0  released 2026-11-29
 
 * Add `id` value at end of each diff array
 
